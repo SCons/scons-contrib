@@ -1,0 +1,9 @@
+The qt3 tool module and tests are the ones removed from core SCons,
+once there appeared to be no operating systems left supporting building
+for Qt3.  Provided here as a fallback in the unlikely case somebody still
+needs them. Qt3 became officially unsupported in 2015; in reality quite
+a bit earlier as various Linux and BSD distributions got rid of it in
+the 2012-2013 timeframe (if not earlier).
+
+If you want to use qt3 with SCons, you'll have to build qt3 from source
+yourself.  This setup hasn't been tested as a standalone tool module.
