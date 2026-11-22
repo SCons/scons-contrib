@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import("qtEnv")
+
+env = qtEnv.Clone()
+env.EnableQt6Modules(['QtCore', 'QtWidgets'])
+env.Append(CPPPATH=['include'])
+env['QT6_AUTOMOC_CPPPATH'] = ['include']
+
+env.Program('main', Glob('src/*.cpp'))

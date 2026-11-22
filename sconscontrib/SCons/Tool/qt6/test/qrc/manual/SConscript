@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import('qtEnv')
+
+env = qtEnv.Clone()
+env.EnableQt6Modules(['QtCore','QtWidgets'])
+
+source_files = Glob('*.cpp')
+source_files.append(env.Qrc6('icons'))
+
+env.Program('main', source_files)

@@ -1,0 +1,892 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: Copyright The SCons Foundation (https://scons.org)
+SPDX-License-Identifier: MIT
+SPDX-FileType: DOCUMENTATION
+
+This file is processed by the bin/SConsDoc.py module.
+-->
+
+<!DOCTYPE sconsdoc [
+<!ENTITY % scons SYSTEM '../../doc/scons.mod'>
+%scons;
+<!ENTITY % builders-mod SYSTEM '../../doc/generated/builders.mod'>
+%builders-mod;
+<!ENTITY % functions-mod SYSTEM '../../doc/generated/functions.mod'>
+%functions-mod;
+<!ENTITY % tools-mod SYSTEM '../../doc/generated/tools.mod'>
+%tools-mod;
+<!ENTITY % variables-mod SYSTEM '../../doc/generated/variables.mod'>
+%variables-mod;
+]>
+
+<sconsdoc xmlns="http://www.scons.org/dbxsd/v1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.scons.org/dbxsd/v1.0 http://www.scons.org/dbxsd/v1.0/scons.xsd">
+
+<!--
+NOTE: this file is the manpage-style documentation, and uses SConsDoc
+macros to declare tool, builder, function and variable entities.
+It was validated by dropping it into a regular scons checkout, and
+checking and building it there (that is, SCons/Tool). For that to work,
+it has the regular boilerplate above, and it also makes use of entity
+links set up by that boilerplate by including the generated .mod files
+from core SCons. To build standalone, it will need to be unhooked from
+that plumbing.  The other two doc files - manual.xml and reference.xml -
+are suited to standalone docbook building.
+-->
+
+<tool name="qt6">
+<summary>
+<para>
+Sets &consvars; for building Qt6 applications.
+</para>
+</summary>
+<sets>
+QT6DIR
+QT6_HOST_LIBEXECS
+QT6_HOST_BINS
+QT6_INSTALL_HEADERS
+QT6_INSTALL_LIBS
+QT6_BINPATH
+QT6_MOC
+QT6_UIC
+QT6_RCC
+QT6_AUTOSCAN
+QT6_AUTOSCAN_STRATEGY
+QT6_AUTOMOC_CPPPATH
+QT6_AUTOMOC_SCANCPPPATH
+QT6_UICFLAGS
+QT6_MOCFROMHFLAGS
+QT6_MOCFROMCXXFLAGS
+QT6_UICDECLPREFIX
+QT6_UICDECLSUFFIX
+QT6_MOCHPREFIX
+QT6_MOCHSUFFIX
+QT6_MOCCXXPREFIX
+QT6_MOCCXXSUFFIX
+QT6_MOCDEFPREFIX
+QT6_MOCDEFSUFFIX
+QT6_UISUFFIX
+QT6_UICCOM
+QT6_GOBBLECOMMENTS
+QT6_CPPDEFINES_PASSTOMOC
+QT6_CLEAN_TS
+QT6_DEBUG
+QT6_XMOCHPREFIX
+QT6_XMOCHSUFFIX
+QT6_XMOCCXXPREFIX
+QT6_XMOCCXXSUFFIX
+QT6_LUPDATE
+QT6_LRELEASE
+QT6_LUPDATEFLAGS
+QT6_LRELEASEFLAGS
+QT6_QRCFLAGS
+QT6_UICDECLPREFIX
+QT6_UICDECLSUFFIX
+QT6_MOCINCPREFIX
+QT6_QRCSUFFIX
+QT6_QRCCXXSUFFIX
+QT6_QRCCXXPREFIX
+QT6_MOCDEFINES
+QT6_MOCCPPPATH
+QT6_MOCINCFLAGS
+QT6_LUPDATECOM
+QT6_LRELEASECOM
+</sets>
+<uses>
+</uses>
+</tool>
+
+<builder name="Moc6">
+<summary>
+<para>
+Builds an output file from a moc input file.
+Moc input files are either header files or cxx files.
+This builder is only available after using the tool &t-link-qt6;.
+It should be your first choice when manually Moc'ing files,
+and is the builder for the <literal>Q_OBJECT</literal>-driven
+Automoc strategy (#0, the default).
+It can can be controlled via the <literal>QT6_MOC*</literal> variables.
+See the &cv-link-QT6DIR; and
+&cv-link-QT6_AUTOSCAN_STRATEGY; variables for more information.
+Example:
+</para>
+
+<example_commands>
+env.Moc6('foo.h')  # generates moc_foo.cc
+env.Moc6('foo.cpp')  # generates foo.moc
+</example_commands>
+</summary>
+</builder>
+
+<builder name="XMoc6">
+<summary>
+<para>
+Like the &b-link-Moc6; builder,
+builds an output file from a moc input file.
+Moc input files are either header files or cxx files.
+This builder is only available after using the tool &t-link-qt6;.
+It is defined separately for the include-driven Automoc strategy (#1)
+and can be controlled via the <literal>QT6_XMOC*</literal> variables.
+See the &cv-link-QT6DIR; and &cv-link-QT6_AUTOSCAN_STRATEGY;
+variables for more information.
+Example:
+</para>
+
+<example_commands>
+env.XMoc6('foo.h')  # generates moc_foo.cpp
+env.XMoc6('foo.cpp')  # generates foo.moc
+</example_commands>
+</summary>
+</builder>
+
+<builder name="ExplicitMoc6">
+<summary>
+<para>
+Like the &b-link-Moc6; builder,
+builds an output file from a moc input file.
+However, it does not use any default prefix or suffix for the filenames.
+You can, and have to, specify the full source and target names explicitly.
+This builder is only available after using the tool &t-link-qt6;.
+It can be your last resort, when you have to moc single files
+from/to exotic filenames.
+Example:
+</para>
+
+<example_commands>
+env.ExplicitMoc6('moced_foo.cxx', 'foo.h')  # generates moced_foo.cxx
+</example_commands>
+</summary>
+</builder>
+
+
+<builder name="Uic6">
+<summary>
+<para>
+Builds a header file from an <literal>.ui</literal> file,
+where the former contains the setup code for a GUI class.
+This builder is only available after using the tool &t-link-qt6;.
+Using this builder lets you override the standard naming conventions
+(be careful: prefixes are always prepended to names of built files;
+if you don't want prefixes, you may set them to <literal>''</literal>).
+See the &cv-link-QT6DIR; variable for more information.
+Example:
+</para>
+
+<example_commands>
+env.Uic6('foo.ui')  # -> 'ui_foo.h'
+</example_commands>
+</summary>
+</builder>
+
+<builder name="ExplicitUic6">
+<summary>
+<para>
+Just like the &b-link-Uic6; builder,
+Builds a header file from a <literal>.ui</literal> input file.
+However, it does not use any default prefix or suffix for the filenames.
+You can, and have to, specify the full source and target names explicitly.
+This builder is only available after using the tool &t-link-qt6;.
+It can be your last resort,
+when you have to convert <literal>.ui</literal> files to exotic filenames.
+Example:
+</para>
+
+<example_commands>
+env.ExplicitUic6('uiced_foo.hpp', 'foo.ui')  # generates uiced_foo.hpp
+</example_commands>
+</summary>
+</builder>
+
+<builder name="Qrc6">
+<summary>
+<para>
+Builds a cxx file, containing all resources from the given
+<literal>.qrc</literal> file.
+This builder is only available after using the tool &t-link-qt6;.
+Example:
+</para>
+
+<example_commands>
+env.Qrc6('foo.qrc')  # -> ['qrc_foo.cc']
+</example_commands>
+</summary>
+</builder>
+
+<builder name="Ts6">
+<summary>
+<para>
+Scans the source files in the given path for <literal>tr()</literal>
+marked strings, that should get translated.
+Writes a <literal>.ts</literal> file for the Qt Linguist.
+This builder is only available after using the tool &t-link-qt6;.
+Example:
+</para>
+
+<example_commands>
+env.Ts6('foo.ts', '.')  # -> ['foo.ts']
+</example_commands>
+</summary>
+</builder>
+
+
+<builder name="Qm6">
+<summary>
+<para>
+Compiles a given <literal>.ts </literal>file (Qt Linguist)
+into a binary <literal>.qm</literal> file.
+This builder is only available after using the tool &t-link-qt6;.
+Example:
+</para>
+
+<example_commands>
+env.Qm6('foo.ts')  # -> ['foo.qm']
+</example_commands>
+</summary>
+</builder>
+
+
+<cvar name="QT6DIR">
+<summary>
+<para>
+The Qt6 tool first uses this value from the current Environment
+(or a <literal>QTDIR</literal >&consvar;).
+Otherwise it queries <literal>qtpaths6</literal> and then
+<literal>qmake6</literal> for the Qt 6 installation paths.
+If neither query tool is available, <envar>QTDIR</envar>
+from <systemitem>os.environ</systemitem> and the existing
+<literal>moc</literal> detection are used as fallbacks.
+It also initializes all <literal>QT6_*</literal>
+construction variables listed below, including the host tool and
+target path variables &cv-link-QT6_HOST_LIBEXECS;,
+&cv-link-QT6_HOST_BINS;, &cv-link-QT6_INSTALL_HEADERS;,
+&cv-link-QT6_INSTALL_LIBS;.
+(Note that all paths are constructed
+with the &Python; <systemitem>os.path.join()</systemitem> method,
+but are listed here with the '/' separator
+for easier reading.)
+In addition, the &consvars; &cv-link-CPPPATH;,
+&cv-link-LIBPATH; and &cv-link-LIBS; may be modified,
+and the variables
+&cv-link-PROGEMITTER;, &cv-link-SHLIBEMITTER; and &cv-link-LIBEMITTER;
+are modified.
+Because the build performance is affected when using this tool,
+you have to explicitly specify it at Environment creation:
+</para>
+
+<example_commands>
+Environment(tools=['default', 'qt6'])
+</example_commands>
+
+<para>
+The Qt6 tool supports the following operations:
+</para>
+
+<para>
+<emphasis role="bold">Automatic moc file generation from header files.</emphasis>
+You do not have to specify moc files explicitly, the tool does it for you.
+However, there are a few preconditions to do so: Your header file must have
+the same filebase as your implementation file and must stay in the same
+directory. It must have one of the suffixes
+<literal>.h</literal>,
+<literal>.hpp</literal>,
+<literal>.H</literal>,
+<literal>.hxx</literal>,
+<literal>.hh</literal>,
+You can turn off automatic moc file generation
+by setting &cv-link-QT6_AUTOSCAN; to <literal>False</literal>.
+See also the corresponding builder method &b-link-Moc6;().
+</para>
+
+<para>
+<emphasis role="bold">Automatic moc file generation from cxx files.</emphasis>
+As stated in the Qt documentation,
+include the moc file at the end of the cxx file.
+Note that you have to include the file, which is generated
+by the transformation
+<literal>${QT6_MOCCXXPREFIX}&lt;basename&gt;${QT6_MOCCXXSUFFIX}</literal>
+by default <literal>&lt;basename&gt;.moc</literal>.
+A warning is generated after building the moc file
+if you do not include the correct file.
+If you are using VariantDir,
+you may need to specify <literal>duplicate=1</literal>.
+You can turn off automatic moc file generation
+by setting &cv-link-QT6_AUTOSCAN; to <literal>False</literal>.
+See also the corresponding &b-link-Moc6; builder method.
+</para>
+
+<para>
+<emphasis role="bold">Handling of <literal>.ui</literal> files.</emphasis>
+TODO: describe a little
+See also the corresponding &b-link-Uic6; builder method.
+</para>
+
+<para>
+<emphasis role="bold">Handling translation files
+(<literal>.ts</literal> and <literal>.qm</literal>).</emphasis>
+TODO: describe a little.
+See also the corresponding builder methods &b-link-Ts6; and &b-link-Qm6;.
+</para>
+
+<para>
+<emphasis role="bold">Compiling resource files
+(<literal>.qrc</literal>).</emphasis>
+TODO: describe a little
+See also the corresponding &b-link-Qrc6; builder method.
+</para>
+
+</summary>
+</cvar>
+
+<cvar name="QT6_AUTOSCAN">
+<summary>
+<para>
+If true (the default), the tool is automatically
+scans for moc'able files (see also &cv-link-QT6_AUTOSCAN_STRATEGY;).
+You can set this variable to <literal>False</literal> to
+switch it off, and then use the &b-link-Moc6; Builder to explicitly
+specify files to run moc on.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_HOST_LIBEXECS">
+<summary>
+<para>
+The host directory where Qt6 host tools such as
+<literal>moc</literal>, <literal>uic</literal>, and <literal>rcc</literal>
+are installed when the distribution separates them from
+<literal>QT6_HOST_BINS</literal>.
+The default value is '&cv-link-QT6DIR;<literal>/libexec</literal>',
+or the value reported by the Qt query tool.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_HOST_BINS">
+<summary>
+<para>
+The host directory where the Qt6 binaries are installed.
+The default value is '&cv-link-QT6DIR;<literal>/bin</literal>',
+or the value reported by the Qt query tool.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_INSTALL_HEADERS">
+<summary>
+<para>
+The target directory where the Qt6 header files are installed.
+The default value is '&cv-link-QT6DIR;<literal>/include</literal>',
+or the value reported by the Qt query tool.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_INSTALL_LIBS">
+<summary>
+<para>
+The target directory where the Qt6 libraries are installed.
+The default value is '&cv-link-QT6DIR;<literal>/lib</literal>',
+or the value reported by the Qt query tool.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_BINPATH">
+<summary>
+<para>
+The path where the Qt6 binaries are installed.
+The default value is '&cv-link-QT6_HOST_BINS;'.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCCPPPATH">
+<summary>
+<para>
+The path where the Qt6 header files are installed.
+The default value is '&cv-link-QT6DIR;<literal>/include</literal>'.
+Note: If you set this variable to None,
+the tool won't change the &cv-link-CPPPATH;
+&consvar;.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_DEBUG">
+<summary>
+<para>
+The default is <literal>False</literal>. When set to
+<literal>True</literal>, the tool prints lots of debugging information
+while scanning for moc files.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOC">
+<summary>
+<para>
+The path to the Qt6 <command>moc</command> executable.
+Default value is '&cv-link-QT6_BINPATH;<literal>/moc</literal>'.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCCXXPREFIX">
+<summary>
+<para>
+Prefix for moc output files,
+when source is a cxx file and the
+Automoc strategy #0 (<literal>Q_OBJECT</literal>-driven) is used.
+Default value is <literal>''</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCCXXSUFFIX">
+<summary>
+<para>
+Suffix for moc output files, when source is a cxx file and the
+Automoc strategy #0 (<literal>Q_OBJECT</literal>-driven) is used.
+Default value is <literal>'.moc'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCFROMCXXFLAGS">
+<summary>
+<para>
+These flags are passed to moc, when moc'ing a C++ file.
+Default value is <literal>'-i'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCFROMHFLAGS">
+<summary>
+<para>
+These flags are passed to moc, when moc'ing a header file.
+Default value is <literal>''</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCHPREFIX">
+<summary>
+<para>
+Prefix for moc output files, when the source file is a header
+and the Automoc strategy #0 (<literal>Q_OBJECT</literal>-driven) is used.
+Default value is <literal>'moc_'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCHSUFFIX">
+<summary>
+<para>
+Suffix for moc output files, when
+the source file is a header and the Automoc strategy #0
+(<literal>Q_OBJECT</literal>-driven) is used.
+Default value is '&cv-link-CXXFILESUFFIX;'.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UIC">
+<summary>
+<para>
+The path to the Qt6 <command>uic</command> executable.
+The tool locates it in &cv-link-QT6_HOST_LIBEXECS; or
+&cv-link-QT6_HOST_BINS;.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UICCOM">
+<summary>
+<para>
+Command to generate the required header and source files from
+<literal>.ui</literal> form files.
+Is compiled from &cv-link-QT6_UIC; and &cv-link-QT6_UICFLAGS;.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UICCOMSTR">
+<summary>
+<para>
+The string displayed when generating header and source files
+from <literal>.ui</literal> form files.
+If this is not set, then &cv-link-QT6_UICCOM; (the command line) is displayed.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UICFLAGS">
+<summary>
+<para>
+These flags are passed to the Qt6 <command>uic</command> executable,
+when creating header and source files from a <literal>.ui</literal> form file.
+Default value is <literal>''</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UICDECLPREFIX">
+<summary>
+<para>
+Prefix for uic generated header files.
+Default value is <literal>'ui_'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UICDECLSUFFIX">
+<summary>
+<para>
+Suffix for uic generated header files.
+Default value is <literal>'.h'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_UISUFFIX">
+<summary>
+<para>
+Suffix of designer input files (form files) in Qt6.
+Default value is <literal>'.ui'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_AUTOSCAN_STRATEGY">
+<summary>
+<para>
+When using the Automoc feature of the Qt6 tool, you
+can select different strategies for detecting which files should get moc'd.
+The simple approach (<literal>0</literal>, the default)
+scans header and source files for the <literal>Q_OBJECT</literal> macro,
+so the trigger 'moc or not' is <literal>Q_OBJECT</literal>-driven.
+If it is found, the corresponding file gets moc'd with
+the &b-link-Moc6; builder. This results in the files
+<literal>'moc_foo.cc'</literal> and <literal>'foo.moc'</literal>
+for header and source file, respectively.
+They get added to the list of sources,
+for compiling the current library or program.
+</para>
+
+<para>
+In older Qt manuals, a different technique for moc'ing is recommended.
+A cxx file includes the moc/ed output of itself or its header at the end.
+This approach is somewhat deprecated,
+but the 'qtsolutions' by Qt are still based on it, for example.
+You also might have to switch older Qt sources to a new version 6.x.y.
+Then you can set this variable to <literal>1</literal>,
+for 'include-driven' moc'ing.
+This means that the tool searches for <literal>'#include'</literal>
+statements in all cxx files,
+containing a file pattern <literal>'moc_foo.cpp'</literal>
+and <literal>'foo.moc'</literal>
+for header and source file, respectively.
+If the file <literal>'foo.h/foo.cpp'</literal>
+then contains a <literal>Q_OBJECT</literal> macro, it gets moc'd but is
+NOT added to the list of sources.
+This is the important difference between the two strategies.
+If no matching include patterns are found for the current cxx file,
+the <literal>Q_OBJECT</literal>-driven method (#0) is tried as fallback.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_AUTOMOC_SCANCPPPATH">
+<summary>
+<para>
+The default is <literal>True</literal>,
+meaning that the tool scans for moc'able files
+not only in the current directory,
+but also in all &cv-link-CPPPATH; folders
+(see also &cv-link-QT6_AUTOMOC_CPPPATH;).
+You can set this variable to <literal>False</literal> to
+switch it off on rare occasions, e.g. when too many search
+folders give you a bad performance in large projects.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_AUTOMOC_CPPPATH">
+<summary>
+<para>
+The list of paths to scan for moc'able files
+(see also &cv-link-QT6_AUTOMOC_SCANCPPPATH;), it is empty by default
+which means that the &cv-link-CPPPATH; variable is used.
+You can set this variable to a subset of &cv-CPPPATH; in order
+to improve performance, i.e. to minimize the search space.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_GOBBLECOMMENTS">
+<summary>
+<para>
+When you set this variable to <literal>True</literal>,
+you enable the automatic removal of C/C++ comments, while searching for
+the <literal>Q_OBJECT</literal> keyword during the Automoc process. This can be helpful if you
+have the string <literal>Q_OBJECT</literal> in one of your comments, but don't want this
+file to get moc'd.
+Default value is <literal>False</literal> (disabled).
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_CPPDEFINES_PASSTOMOC">
+<summary>
+<para>
+When you set this variable to <literal>True</literal>,
+all currently set &cv-link-CPPDEFINES; get passed to the
+<command>moc</command> executable.
+It does not matter which strategy you selected
+with &cv-link-QT6_AUTOSCAN_STRATEGY; or whether you
+call the &b-link-Moc6; builder directly.
+Default value is <literal>True</literal> (enabled),
+which means that the defines are passed by default.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_CLEAN_TS">
+<summary>
+<para>
+When you set this variable to <literal>True</literal>,
+the &b-link-Ts6; builder will delete your
+<literal>.ts</literal> files on a <userinput>scons -c</userinput>.
+Normally, these files for the QtLinguist are treated as 'precious'
+(they are not removed prior to a rebuild) and do not get cleaned.
+Default value is <literal>False</literal> (disabled).
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_XMOCHPREFIX">
+<summary>
+<para>
+Like &cv-link-QT6_MOCHPREFIX;, this is the prefix for moc output files,
+when the source file is a header
+and the Automoc strategy #1 (include-driven) is used.
+Default value is 'moc_'.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_XMOCHSUFFIX">
+<summary>
+<para>
+Like &cv-link-QT6_MOCHSUFFIX;, this is the suffix for moc output files, when
+the source file is a header and the Automoc strategy #1
+(include-driven) is used.
+Default value is <literal>'.cpp'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_XMOCCXXPREFIX">
+<summary>
+<para>
+Like &cv-link-QT6_MOCCXXPREFIX;, this is the
+prefix for moc output files, when source is a cxx file and the
+Automoc strategy #1 (include-driven) is used.
+Default value is ''.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_XMOCCXXSUFFIX">
+<summary>
+<para>
+Like &cv-link-QT6_MOCCXXSUFFIX;, this is the
+suffix for moc output files, when source is a cxx file and the
+Automoc strategy #1 (include-driven) is used.
+Default value is <literal>'.moc'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_RCC">
+<summary>
+<para>
+The path to the Qt6 <command>rcc</command> executable (resource file compiler).
+The tool locates it in &cv-link-QT6_HOST_LIBEXECS; or
+&cv-link-QT6_HOST_BINS;.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LUPDATE">
+<summary>
+<para>
+The path to the Qt6 <command>lupdate</command> executable
+(updates the <literal>.ts</literal> files from sources).
+The tool locates it in &cv-link-QT6_HOST_LIBEXECS; or
+&cv-link-QT6_HOST_BINS;,
+and leaves the variable empty if it is not installed.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LRELEASE">
+<summary>
+<para>
+The path to the Qt6 <command>lrelease</command>
+executable (converts <literal>.ts</literal> files to binary
+<literal>.qm</literal> files).
+The tool locates it in &cv-link-QT6_HOST_LIBEXECS; or
+&cv-link-QT6_HOST_BINS;,
+and leaves the variable empty if it is not installed.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_QRCFLAGS">
+<summary>
+<para>
+These flags are passed to the Qt6 <command>rcc</command> executable,
+when compiling a resource file.
+Default value is <literal>''</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LUPDATEFLAGS">
+<summary>
+<para>
+These flags are passed to the Qt6 <command>lupdate</command> executable,
+when updating <literal>.ts</literal> files from sources.
+Default value is <literal>''</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LRELEASEFLAGS">
+<summary>
+<para>
+These flags are passed to the Qt6 <command>lrelease</command> executable,
+when compiling <literal>.ts</literal> files into binary
+<literal>.qm</literal> files.
+Default value is <literal>''</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCINCPREFIX">
+<summary>
+<para>
+The prefix for specifying include directories to the Qt6
+<command>moc</command> executable.
+Default value is <literal>'-I'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_QRCSUFFIX">
+<summary>
+<para>
+Suffix of Qt6 resource files.
+Default value is <literal>'.qrc'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_QRCCXXSUFFIX">
+<summary>
+<para>
+This is the suffix for compiled <literal>.qrc</literal> resource files.
+Default value is <literal>'$CXXFILESUFFIX'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_QRCCXXPREFIX">
+<summary>
+<para>
+This is the prefix for compiled <literal>.qrc</literal> resource files.
+Default value is <literal>'qrc_'</literal>.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCINCFLAGS">
+<summary>
+<para>
+List of include paths for the Qt6 <command>moc</command> executable,
+is compiled from &cv-link-QT6_MOCINCPREFIX;,
+&cv-link-QT6_MOCCPPPATH; and &cv-link-INCSUFFIX;.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCDEFPREFIX">
+<summary>
+<para>
+The prefix added to &cv-link-QT6_MOCDEFINES; entries
+when constructing a command line.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCDEFINES">
+<summary>
+<para>
+List of CPP defines that are passed to the Qt6 <command>moc</command> executable,
+is compiled from &cv-link-QT6_MOCDEFPREFIX;,
+&cv-link-CPPDEFINES; and &cv-link-QT6_MOCDEFSUFFIX;.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_MOCDEFSUFFIX">
+<summary>
+<para>
+The suffix added to &cv-link-QT6_MOCDEFINES; entries
+when constructing a command line.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LUPDATECOM">
+<summary>
+<para>
+Command to update <literal>.ts</literal> files for translation from the sources.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LUPDATECOMSTR">
+<summary>
+<para>
+The string displayed when updating <literal>.ts</literal> files from the sources.
+If this is not set, then &cv-link-QT6_LUPDATECOM; (the command line) is displayed.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LRELEASECOM">
+<summary>
+<para>
+Command to convert <literal>.ts</literal> files to binary
+<literal>.qm</literal> files.
+</para>
+</summary>
+</cvar>
+
+<cvar name="QT6_LRELEASECOMSTR">
+<summary>
+<para>
+The string displayed when converting <literal>.ts</literal> files
+to binary <literal>.qm</literal> files.
+If this is not set, then &cv-link-QT6_RCC; (the command line) is displayed.
+</para>
+</summary>
+</cvar>
+
+</sconsdoc>

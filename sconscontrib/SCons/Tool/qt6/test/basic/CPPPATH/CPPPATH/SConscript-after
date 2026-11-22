@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import("qtEnv")
+qtEnv.EnableQt6Modules(['QtCore'])
+qtEnv.Program(target='aaa', source='aaa.cpp', CPPPATH=['$CPPPATH', './local_include'])

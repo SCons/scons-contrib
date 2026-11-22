@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+import qtenv
+
+qtEnv = qtenv.createQtEnvironment()
+qtEnv.EnableQt6Modules(['QtCore', 'QtWidgets'])
+qtEnv.Append(CPPPATH=['bld'])
+
+qtEnv.VariantDir('bld', '.', duplicate=0)
+qtEnv.Uic6('bld/anUiFile.ui')
+qtEnv.Program(
+    'bld/test_realqt',
+    ['bld/mocFromCpp.cpp', 'bld/mocFromH.cpp', 'bld/MyForm.cpp', 'bld/main.cpp'],
+)

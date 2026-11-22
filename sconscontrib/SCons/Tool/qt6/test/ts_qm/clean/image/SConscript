@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import("qtEnv")
+
+qtEnv['QT6_CLEAN_TS'] = True
+
+qtEnv.Ts6('my_en.ts', Glob('*.cpp'))
+qtEnv.Qm6('my_en', 'my_en')

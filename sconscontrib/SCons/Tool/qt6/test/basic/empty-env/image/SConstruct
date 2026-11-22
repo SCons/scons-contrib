@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+import qtenv
+
+qtEnv = qtenv.createQtEnvironment()
+qtEnv.Program('main', 'main.cpp', CPPDEFINES=['FOO'], LIBS=[])
