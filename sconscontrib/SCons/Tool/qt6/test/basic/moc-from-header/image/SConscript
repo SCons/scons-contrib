@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import("qtEnv dup")
+
+qtEnv.EnableQt6Modules(['QtCore', 'QtGui'])
+
+if dup == 0:
+    qtEnv.Append(CPPPATH=['.'])
+qtEnv.Program('aaa', 'aaa.cpp')

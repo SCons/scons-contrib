@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import("qtEnv")
+qtEnv.Append(CPPDEFINES=['FOOBAZ'])
+
+copy = qtEnv.Clone()
+copy.Append(CPPDEFINES=['MYLIB_IMPL'])
+copy.EnableQt6Modules(['QtCore'])
+
+copy.SharedLibrary(target='MyLib', source=['MyFile.cpp'])

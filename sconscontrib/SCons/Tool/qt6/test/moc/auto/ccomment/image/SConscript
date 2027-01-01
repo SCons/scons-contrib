@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+Import("qtEnv")
+
+env = qtEnv.Clone()
+env['QT6_GOBBLECOMMENTS'] = True
+env['QT6_DEBUG'] = True
+env.EnableQt6Modules(['QtCore', 'QtWidgets'])
+
+env.Program('main', Glob('*.cpp'))

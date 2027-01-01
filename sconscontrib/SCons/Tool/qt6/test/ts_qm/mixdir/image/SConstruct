@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright The SCons Foundation
+
+import qtenv
+
+qtEnv = qtenv.createQtEnvironment()
+Export('qtEnv')
+SConscript('SConscript')
+
